@@ -1,0 +1,227 @@
+<！doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>对于晶体</title>
+<style>
+* {
+页边距：0；
+填充：0；
+        box-sizing: border-box;
+    }
+
+    body, html {
+        width: 100%;
+        height: 100%;
+        font-family: "KaiTi", "STKaiti", serif;
+        overflow: hidden;
+    }
+
+    /* ====== 初始页面 ====== */
+    #startScreen {
+        width: 100%;
+        height: 100%;
+        background: #dff3e4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    /* 巴洛克装饰（纯CSS） */
+    .ornament {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border: 4px solid white;
+        border-radius: 50%;
+        opacity: 0.5;
+    }
+
+    .ornament::before,
+    .ornament::after {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        border: 3px solid #6fbf9c;
+边界半径：50%；
+top:50%；
+左侧：50%；
+转换：平移(-50%，-50%)；
+    }
+
+.orment.top{
+顶部：-80px；
+    }
+
+.orment.bottom{
+底部：-80px；
+    }
+
+#hintText{
+font-size:28px；
+颜色：#2f6f55；
+底边距：30px；
+    }
+
+.bu吨{
+显示：柔性；
+间隙：30px；
+    }
+
+按钮{
+font-size:20px；
+填料：12px30px；
+光标：指针；
+边框：无；
+过渡：0.3s；
+    }
+
+#whiteBtn{
+背景：白色；
+颜色：#2f6f55；
+边框：2px实体#2f6f55；
+    }
+
+#blackBtn{
+背景：黑色；
+颜色：白色；
+    }
+
+/* ====== 星空烟花 ====== */
+#fireworkScreen{
+宽度：100%；
+高度：100%；
+显示：无；
+背景：径向梯度(底部圆，#1b2735，#090a0f)；
+位置：相对；
+溢出：隐藏；
+    }
+
+/* 星星 */
+.Star{
+位置：绝对；
+宽度：2px；
+高度：2px；
+背景：白色；
+不透明度：0.8；
+边界半径：50%；
+    }
+
+/* 弹字 */
+#textBox{
+位置：绝对；
+宽度：80%；
+左侧：50%；
+top:50%；
+转换：平移(-50%，-50%)；
+文本对齐：居中；
+font-size:30px；
+颜色：白色；
+线高：1.8；
+    }
+
+/*结束*/
+#ending{
+显示：无；
+宽度：100%；
+高度：100%；
+背景：黑色；
+颜色：白色；
+font-family："Simsun"，衬线；
+显示：柔性；
+弯曲方向：立柱；
+对齐项：居中；
+对齐-内容：居中；
+font-size:28px；
+    }
+
+#小结束{
+margin-top:20px；
+font-size:20px；
+不透明度：0.8；
+    }
+</style>
+</head>
+<body>
+
+<! -- 初始界面 -->
+<div id="StartScreen">
+<div class="装饰顶"></div>
+<div class="装饰底部"></div>
+
+<div id="hintText">请按白色按钮</div>
+<div class="buttons">
+<button id="whiteBtn">白色按钮</button>
+<button id="blackBtn">黑色按钮</button>
+</div>
+</div>
+
+<! -- 星空烟花 -->
+<div id="fireworkScreen">
+<div id="textBox"></div>
+</div>
+
+<！--结束-->
+<div id="ending">
+<div>结束</div>
+<small>但是你的二荀生活，刚刚开始。</small>
+</div>
+
+<script>
+Const blackBtn=document.getElementById("blackBtn")；
+Const whiteBtn=document.getElement BYID("whiteBtn")；
+Const hintText=document.getElementById("hintText")；
+Const StartScreen=document.getElementById("StartScreen")；
+Const fireworkScreen=document.getElementById("fireworkScreen")；
+Const textBox=document.getElementById("textBox")；
+Const ending=document.getElementById("ending")；
+
+/* 黑色按钮逻辑 */
+blackBtn.onclick=()=>{
+blackBtn.style.display="无"；
+hintText.innerText="和我犟是吧？"；
+    };
+
+/* 白色按钮逻辑 */
+whiteBtn.onclick=()=>{
+startScreen.style.display="无"；
+fireworkScreen.style.display="block"；
+createStars(150)；
+playtext()；
+    };
+
+/* 生成星星 */
+函数createStars(num){
+for(设i=0；i<num；i++){
+Const star=document.createElement("div")；
+star.className="star"；
+star.style.left=Math.random()*100+"%"；
+star.style.top=Math.random()*100+"%"；
+star.style.opacity=Math.random()；
+fireworkScreen.appendChild(star)；
+        }
+    }
+
+/* 弹字内容 */
+常量文本=[
+"恭喜你，目前，你在地球在线度过了20年，240个月，约7300天。"，
+"你非常幸运，身体健康，没有大灾大难。" ,
+"而且你心理健康，好好努力，享受人生。" ,
+"你太棒了，为自己鼓掌好吗？👏🏻"，
+"接下来，给赵国晶同学颁发奖项：",
+"『反内卷生活家奖』：授予在人人焦虑的时代，依然能保持自己节奏，悠闲享受生活每一刻的“淡定大师”。" ,
+"『爆梗输出机奖』：授予在任何场合都能精准抛梗、一句话点燃全场笑点的“语言艺术家”。" ,
+"『最佳吃货奖』：授予天天“奖励自己”的“嘴强王者”。" ,
+"最后，让我们欢迎晶晶来到二旬的世界！" ,
+"晶晶，现在就要自己祝贺自己！😉"
+    ];
+
+令索引=0；
+
+函数playtext(){
+if(索引>=text.length){
+fireworkScreen.style.display="无"；
+   
